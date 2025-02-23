@@ -1,0 +1,2 @@
+Used putty to connect via SSH to all servers then
+Updated passwords for all servers from the default to unique & robust passwords using the passwd command, Shared them with team member via teams in document.
