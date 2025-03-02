@@ -1,0 +1,3 @@
+![image](https://github.com/user-attachments/assets/9d1375fa-86f4-449d-9ea0-736ee7722c48)
+![image](https://github.com/user-attachments/assets/0f2d5174-d270-40c2-851a-b588707f56a5)
+I followed the instructions for lab 2.1, creating a simple hello world script then creating the service that runs the script, I enabled the service but was getting issues with authorization so I used chmod 777 to give the script permission to run. I then checked the status of the service to ensure it was running.
