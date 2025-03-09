@@ -22,4 +22,11 @@ Updating site.pp so our other VMs install ntp_service
 
 Using `sudo puppet agent --server=mgmt-b --no-daemonize --verbose --onetime` to apply the module, I carried this out for all VMs 
 
+![image](https://github.com/user-attachments/assets/2f519497-46a6-423a-9190-e0928c838b64)
+![image](https://github.com/user-attachments/assets/f3f71e33-3040-4af7-91d1-82f305da9357)
 
+NTP service running on both mgmt & apps VMs
+
+![image](https://github.com/user-attachments/assets/9d35518e-0eb9-4cb3-8a6b-8a2a41f0103d)
+
+Sync with NTP server
