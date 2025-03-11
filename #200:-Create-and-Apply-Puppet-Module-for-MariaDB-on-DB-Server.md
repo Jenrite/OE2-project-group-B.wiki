@@ -19,3 +19,5 @@ content of mariadb/manifests/service.pp
 ![image](https://github.com/user-attachments/assets/e36a1bb4-99a5-428b-9c8a-f7597293bf3b)
 
 content of mariadb/manifests/init.pp
+
+We then run ```sudo puppet agent --server=mgmt-b --no-daemonize --verbose --onetime``` on the db server to apply the module
