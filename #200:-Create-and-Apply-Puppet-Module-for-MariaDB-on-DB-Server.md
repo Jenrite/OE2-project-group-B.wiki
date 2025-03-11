@@ -20,4 +20,12 @@ content of mariadb/manifests/service.pp
 
 content of mariadb/manifests/init.pp
 
+![image](https://github.com/user-attachments/assets/13bf503a-682e-4ced-b68d-7352c5ba4702)
+
+
 We then run ```sudo puppet agent --server=mgmt-b --no-daemonize --verbose --onetime``` on the db server to apply the module
+
+![image](https://github.com/user-attachments/assets/25df309b-a7aa-428d-9281-2527be88be0f)
+
+
+logging in to MariaDB using the DB-b server
