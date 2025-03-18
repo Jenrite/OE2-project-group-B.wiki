@@ -34,9 +34,16 @@ And the agent test runs successfully
 
 ![image](https://github.com/user-attachments/assets/59ab1c5e-d7a6-41c7-bc56-f7682d0a7147)
 
-config.pp file in nagios manifests courtesy of Ola
+config.pp file in nagios manifests courtesy of Ola (uncommented to work)
 
 ![image](https://github.com/user-attachments/assets/3526ee40-a1c8-4ad9-9bb9-814f281b4eb9)
 
 This was then added to the init.pp file 
+
+Then run ```sudo puppet agent --test``` on mgmt-b machine which creates /etc/nagios4/conf.d/ppy_hosts.cfg file
+
+Followed up with ```sudo systemctl restart nagios4.service```
+
+![image](https://github.com/user-attachments/assets/96191daf-8ed2-4434-b414-d20ad70a1ee5)
+
 
