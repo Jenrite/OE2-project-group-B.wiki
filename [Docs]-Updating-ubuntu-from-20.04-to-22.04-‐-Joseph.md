@@ -1,5 +1,5 @@
-# Updating db3 ubuntu server from 20.04 to 22.04
-This is a report on how I carried out a system upgrade from ubuntu server 20.04 to 22.04.
+# Updating db3 ubuntu server from 20.04 to 24.04 with a In-Place upgrade
+This is a report on how I carried out a system upgrade from ubuntu server 20.04 to 24.04.
 I used a VM cloned from the real live db3 VMs so it is as close as possible to the real thing, making the results of this update very accurate to the actual process we will carry out.
 ### Cloning the VM
 1. I created a snapshot of the DB3 docker VM I wanted to clone, This is done by going to disks and clicking the main OS disk then creating a snapshot
@@ -33,5 +33,22 @@ We check the /etc/update-manager/release-upgrades file to make sure when we run 
 
 ![{C8FB52E5-0251-45F4-A5BB-6DF8EE73EC8A}](https://github.com/user-attachments/assets/9fb8ff1e-21c0-4c2a-b5ee-8887e2221815)
 
-As you can see it is set to lts, now we can run the command
+As you can see it is set to lts 
+
+Now we should update all our packages before we update the system
+```sudo apt update && sudo apt upgrade && sudo apt dist-upgrade```
+
+Run the command ```sudo do-release-upgrade``` 
+
+![{E459F18D-B89E-4D83-AEA5-33199A4D1ABC}](https://github.com/user-attachments/assets/e8e7ecdd-fc8f-4d42-8222-360fe0487c2a)
+
+Select y, the daemon on port 1022 is so we can reconnect if the ssh connection is broken during the update, Press enter when prompted
+
+![{9993CC02-25DD-4B82-BB12-3E994E01E9CE}](https://github.com/user-attachments/assets/d9a78e95-b827-4c68-81fa-6f1e1469debb)
+
+Here we enter y to continue, My update took roughly 5 minutes.
+
+
+
+
 
