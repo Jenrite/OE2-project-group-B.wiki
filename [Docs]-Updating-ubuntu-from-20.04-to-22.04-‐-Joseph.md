@@ -48,6 +48,10 @@ Select y, the daemon on port 1022 is so we can reconnect if the ssh connection i
 
 Here we enter y to continue, My update took roughly 5 minutes.
 
+When asked if you want to update the sudoers or nrpe packages use N to no make any changes to them
+
+
+
 
 
 
