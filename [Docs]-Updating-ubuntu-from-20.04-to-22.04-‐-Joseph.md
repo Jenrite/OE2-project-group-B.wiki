@@ -18,7 +18,7 @@ I used a VM cloned from the real live db3 VMs so it is as close as possible to t
 
 ![{EE1B9A4C-92BF-4CEC-B105-107F34A67053}](https://github.com/user-attachments/assets/2336998f-5a8d-45a5-8da1-7feea64feaed)
 
-### Overview before update
+### The update
 OS: Ubuntu 20.04.6 LTS
 Services running:
 We'll return to this once the update is carried out to make sure that the services we need are consistent
@@ -26,4 +26,12 @@ We'll return to this once the update is carried out to make sure that the servic
 ![{3570627B-F5DA-41EE-90A0-2EA72EEBD982}](https://github.com/user-attachments/assets/76caf8bd-c9b9-4eb1-934e-13ba9d6be312)
 
 ![{A9B71F92-7A2F-4574-B24A-D65615E8B8A6}](https://github.com/user-attachments/assets/ceb56a1a-75fd-4caf-86f0-d1cb7e1b7e35)
+
+## The upgrade
+For this upgrade I'll be following this guide https://help.ubuntu.com/community/JammyUpgrades
+We check the /etc/update-manager/release-upgrades file to make sure when we run the upgrade command it is set to LTS (long term support)
+
+![{C8FB52E5-0251-45F4-A5BB-6DF8EE73EC8A}](https://github.com/user-attachments/assets/9fb8ff1e-21c0-4c2a-b5ee-8887e2221815)
+
+As you can see it is set to lts, now we can run the command
 
