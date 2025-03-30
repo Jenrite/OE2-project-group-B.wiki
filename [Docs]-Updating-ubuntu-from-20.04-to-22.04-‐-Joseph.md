@@ -1,0 +1,29 @@
+# Updating db3 ubuntu server from 20.04 to 22.04
+This is a report on how I carried out a system upgrade from ubuntu server 20.04 to 22.04.
+I used a VM cloned from the real live db3 VMs so it is as close as possible to the real thing, making the results of this update very accurate to the actual process we will carry out.
+### Cloning the VM
+1. I created a snapshot of the DB3 docker VM I wanted to clone, This is done by going to disks and clicking the main OS disk then creating a snapshot
+
+![image](https://github.com/user-attachments/assets/f70f4b96-8fff-4d88-a9b3-e1ce8e77642b)
+
+2. Once the snapshot has successfully been created you go on it & click create VM Image to create your image that we can create a VM from
+
+![image](https://github.com/user-attachments/assets/0743872c-6615-483c-828a-ed3cdf6cff13)
+
+3. Once that is done simply create the VM and make sure SSH is enabled and To use a username and password rather than key pair when reviewing it
+
+![image](https://github.com/user-attachments/assets/3f70fe4c-a5a1-4786-af4b-8b3061311fb7)
+
+4. Use the public IP found in the overview of your new VM to connect via SSH
+
+![{EE1B9A4C-92BF-4CEC-B105-107F34A67053}](https://github.com/user-attachments/assets/2336998f-5a8d-45a5-8da1-7feea64feaed)
+
+### Overview before update
+OS: Ubuntu 20.04.6 LTS
+Services running:
+We'll return to this once the update is carried out to make sure that the services we need are consistent
+
+![{3570627B-F5DA-41EE-90A0-2EA72EEBD982}](https://github.com/user-attachments/assets/76caf8bd-c9b9-4eb1-934e-13ba9d6be312)
+
+![{A9B71F92-7A2F-4574-B24A-D65615E8B8A6}](https://github.com/user-attachments/assets/ceb56a1a-75fd-4caf-86f0-d1cb7e1b7e35)
+
