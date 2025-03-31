@@ -47,14 +47,14 @@ Select y, the daemon on port 1022 is so we can reconnect if the ssh connection i
 ![{9993CC02-25DD-4B82-BB12-3E994E01E9CE}](https://github.com/user-attachments/assets/d9a78e95-b827-4c68-81fa-6f1e1469debb)
 
 Here we enter y to continue, My update took roughly 5 minutes.
-
 When asked if you want to update the sudoers or nrpe packages use N to no make any changes to them
-
 Continue with Yes for automatically restarting docker and continue with the locally installed selections for the other pink installation gui
-
 Once this is done, you will be prompted to delete all packages which are now deprecated, once that is done the server will restart and part 2 of the installation begins.
+We can confirm that the upgrade was successful by checking the version when you've logged in after the restart.
 
-## In place upgrade part 2
+![{306856F3-FFC1-4B47-B2F8-87BC32D9EC30}](https://github.com/user-attachments/assets/af319302-93db-4c10-8e05-edd2a60d7234)
+
+## In place upgrade Part 2
 
 
 
