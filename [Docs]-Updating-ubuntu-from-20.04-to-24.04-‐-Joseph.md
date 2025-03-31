@@ -50,8 +50,11 @@ Here we enter y to continue, My update took roughly 5 minutes.
 
 When asked if you want to update the sudoers or nrpe packages use N to no make any changes to them
 
+Continue with Yes for automatically restarting docker and continue with the locally installed selections for the other pink installation gui
 
+Once this is done, you will be prompted to delete all packages which are now deprecated, once that is done the server will restart and part 2 of the installation begins.
 
+## In place upgrade part 2
 
 
 
