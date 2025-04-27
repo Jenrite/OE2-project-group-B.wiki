@@ -93,3 +93,12 @@ I was editing the wrong .yml file, i was editing in the intial directory, not th
       - targets: ["localhost:9100"]
  ```
 to the prometheus.yml file in /usr/local/bin/prometheus/
+
+### Adding Rules
+
+![image](https://github.com/user-attachments/assets/138057ff-e5c1-424d-88a7-35cff990f90e)
+
+![image](https://github.com/user-attachments/assets/781fe590-6866-49fd-8076-dc441c61a875)
+
+![image](https://github.com/user-attachments/assets/08fa6418-58e4-44b2-b15f-604e336d6290)
+
