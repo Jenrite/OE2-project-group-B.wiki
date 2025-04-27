@@ -1,0 +1,87 @@
+#### All actions done on backup machine
+
+### Download and unpack Prometheus
+
+```
+wget https://github.com/prometheus/prometheus/releases/download/v2.53.4/prometheus-2.53.4.linux-amd64.tar.gz
+tar -xvf prometheus-2.53.4.linux-amd64.tar.gz
+cd prometheus-2.53.4.linux-amd64
+```
+
+![image](https://github.com/user-attachments/assets/46d90d19-2912-41da-93ff-1fd67fd09f7d)
+
+### Start Prometheus
+
+`sudo ./prometheus --config.file=prometheus.yml`
+
+![image](https://github.com/user-attachments/assets/85339297-1e35-4ece-a1a6-96e1effe28fa)
+
+### Create Systemd Service
+
+`sudo cp -r . /usr/local/bin/prometheus`
+
+Then create prometheus.service file and add the following
+
+![image](https://github.com/user-attachments/assets/88228e4b-786a-4aba-b95c-c37d1e9a4558)
+
+Create Prometheus and data directory, create Prometheus user and give correct permissions to directory
+
+![image](https://github.com/user-attachments/assets/5b81b03f-f8e6-4471-b793-0b860fd9b55b)
+
+Systemctl can now be used to control Prometheus
+
+![image](https://github.com/user-attachments/assets/e8068945-6097-4b31-84c0-c6e7e7d1ad63)
+
+### Node Exporter Setup
+
+```
+wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz
+tar -xvf node_exporter-1.9.1.linux-amd64.tar.gz
+```
+
+After unpacked, cd in and run the following:
+
+```
+cd node_exporter-1.9.1.linux-amd64/
+./node_exporter
+```
+
+While this is running, we can see the exporter provides data at http://13.75.176.89:9090/
+
+Copy executable to bin/
+
+`cp node_exporter /usr/local/bin/`
+
+Same as with prometheus service, we need a node-exporter user, a /var/lib/node-exporter/data directory, and a node-exporter.service file in /etc/systemd/system. The following does this:
+
+```
+sudo useradd --no-create-home --shell /bin/false node-exporter
+sudo mkdir -p /var/lib/node-exporter/data
+sudo chown -R node-exporter:node-exporter/var/lib/node-exporter
+cd /etc/systemd/system
+sudo nano node-exporter.service
+```
+
+and add the following 
+```
+[Unit]
+Description=Node Exporter
+Documentation=https://prometheus.io/docs/guides/node-exporter/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=node-exporter
+Group=node-exporter
+Type=simple
+Restart=on-failure
+ExecStart=/usr/local/bin/node_exporter \
+  --web.listen-address=:9100
+
+[Install]
+WantedBy=multi-user.target
+```
+
+![image](https://github.com/user-attachments/assets/b10722de-3867-4761-8f4f-85d10981ebfc)
+
+Current issue is, both services are running, but Prometheus is not seeing the target node-exporter. I can access both services via the browser.
