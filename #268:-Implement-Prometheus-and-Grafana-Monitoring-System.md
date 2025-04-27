@@ -85,3 +85,11 @@ WantedBy=multi-user.target
 ![image](https://github.com/user-attachments/assets/b10722de-3867-4761-8f4f-85d10981ebfc)
 
 Current issue is, both services are running, but Prometheus is not seeing the target node-exporter. I can access both services via the browser.
+
+I was editing the wrong .yml file, i was editing in the intial directory, not the copied directory. So i have added 
+```
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["localhost:9100"]
+ ```
+to the prometheus.yml file in /usr/local/bin/prometheus/
