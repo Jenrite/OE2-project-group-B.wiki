@@ -102,3 +102,26 @@ to the prometheus.yml file in /usr/local/bin/prometheus/
 
 ![image](https://github.com/user-attachments/assets/08fa6418-58e4-44b2-b15f-604e336d6290)
 
+### Grafana Setup
+
+```
+# Install dependencies
+sudo apt-get install -y apt-transport-https software-properties-common
+# Add Grafana GPG key
+sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+# Add Grafana APT repository
+sudo echo "deb https://packages.grafana.com/oss/deb stable main" \ | sudo tee -a /etc/apt/sources.list.d/grafana.list
+# Update package list
+sudo apt-get update
+# Install Grafana
+sudo apt-get install grafana
+sudo systemctl start grafana-server
+```
+
+From here I have not been able to access it from the browser at http://13.75.176.89:3000/. I have adjusted the following in the /etc/grafana/grafana.ini: 
+```
+# The HTTP address to bind to
+http_addr = 0.0.0.0  # This ensures Grafana listens on all interfaces.
+http_port = 3000     # The port to listen on (default is 3000)
+```
+
