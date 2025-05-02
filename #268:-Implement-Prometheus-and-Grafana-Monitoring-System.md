@@ -125,3 +125,32 @@ http_addr = 0.0.0.0  # This ensures Grafana listens on all interfaces.
 http_port = 3000     # The port to listen on (default is 3000)
 ```
 
+The fix (got from Ola) was adjusting the firewall settings with `sudo ufw allow 3000`
+
+![image](https://github.com/user-attachments/assets/01e551a8-69a0-4e29-9262-13a5b7e6dc2a)
+
+username: admin
+
+password: same as backup-b password
+
+#### Grafana Dashboard Config
+
+* Menu -> Connections -> Data Sources -> Add New Data Source
+
+* Select Prometheus
+
+* url = http://13.75.176.89:9090
+
+* Save and Test
+
+* Click + icon and select import
+
+* Enter dashboard id (1860 for Node Explorer Full)
+
+* Select Prometheus data source
+
+* Click Import
+
+![image](https://github.com/user-attachments/assets/e5e42956-885a-44e8-a6c7-fd73d6899c15)
+
+
