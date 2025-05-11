@@ -39,6 +39,6 @@ init.pp contents:
 
 backup_mgmt.sh contents:
 
-![image](https://github.com/user-attachments/assets/43065e21-57ff-42c5-8723-aa2258cce3b2)
+![image](https://github.com/user-attachments/assets/cf85807e-50db-4fe7-b355-965853aa6dd5)
 
 we also need to `include backup` in site.pp file under mgmt node
