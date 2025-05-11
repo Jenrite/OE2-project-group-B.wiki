@@ -42,3 +42,5 @@ backup_mgmt.sh contents:
 ![image](https://github.com/user-attachments/assets/cf85807e-50db-4fe7-b355-965853aa6dd5)
 
 we also need to `include backup` in site.pp file under mgmt node
+
+We are now backing up puppetlabs directory every 2 hours to the mgmt directory on storage machine
