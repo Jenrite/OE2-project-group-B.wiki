@@ -33,6 +33,8 @@ backup/
 ├── manifests/
     └── init.pp
 
+### MGMT node backups
+
 init.pp contents:
 
 ![image](https://github.com/user-attachments/assets/986149f7-462a-47a7-8584-f330627c1884)
@@ -43,4 +45,22 @@ backup_mgmt.sh contents:
 
 we also need to `include backup` in site.pp file under mgmt node
 
-We are now backing up puppetlabs directory every 2 hours to the mgmt directory on storage machine
+We are now backing up puppetlabs directory every 2 hours to the mgmt directory on storage machine.
+
+Changed init.pp hour value for cron jobs to 4
+
+### Apps node backups
+
+#### Firstly we need to create passwordless ssh from apps to storage server
+
+Follow steps above to do this
+
+add `include backup` in site.pp file under apps node
+
+backup_apps.sh script
+
+![image](https://github.com/user-attachments/assets/44185f09-1d16-47dc-ba8d-8234d6883d73)
+
+Edit init.pp file and add logic to copy relevant script to apps
+
+![image](https://github.com/user-attachments/assets/b12918d3-7120-4908-8f53-0198881685d4)
