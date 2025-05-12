@@ -64,3 +64,8 @@ backup_apps.sh script
 Edit init.pp file and add logic to copy relevant script to apps
 
 ![image](https://github.com/user-attachments/assets/b12918d3-7120-4908-8f53-0198881685d4)
+
+I have now edited the init.pp file so that the jobs per machine are scheduled in a staggered manner:
+
+![image](https://github.com/user-attachments/assets/663a9523-5d2d-4f73-b425-a5a9cb26bc1c)
+
