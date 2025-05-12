@@ -69,4 +69,4 @@ I have now edited the init.pp file so that the jobs per machine are scheduled in
 
 ![image](https://github.com/user-attachments/assets/663a9523-5d2d-4f73-b425-a5a9cb26bc1c)
 
-I have also repeated the above process for passwordless SSH for all machines
+I have also repeated the above process for passwordless SSH for all machines so when backups need added from them it is possible
