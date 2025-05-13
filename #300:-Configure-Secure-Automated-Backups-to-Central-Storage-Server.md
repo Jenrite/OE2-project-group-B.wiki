@@ -70,3 +70,7 @@ I have now edited the init.pp file so that the jobs per machine are scheduled in
 ![image](https://github.com/user-attachments/assets/663a9523-5d2d-4f73-b425-a5a9cb26bc1c)
 
 I have also repeated the above process for passwordless SSH for all machines so when backups need added from them it is possible
+
+### Restore Methodology
+
+use rsync from backup machine, test first by copying to same machine again, be reserved in backup, only files/directories that are required. See above rsync commands for an idea of what to run, there is no script as restoring is ticket specific 
