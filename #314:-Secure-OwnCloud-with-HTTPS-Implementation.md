@@ -51,3 +51,23 @@ This disables old, insecure SSL/TLS versions (SSLv2, SSLv3, TLS 1.0, 1.1), allow
 #### Test with: openssl s_client -connect group-b.op-bit.nz:443
 
 ![image](https://github.com/user-attachments/assets/97cf15a1-6c3d-44e8-836f-246863655a5e)
+
+### Testing certificate renwal process
+
+![image](https://github.com/user-attachments/assets/a7b85237-7661-4bdb-a964-a89559e978fe)
+
+![image](https://github.com/user-attachments/assets/a60950a4-13a7-42cb-8b5c-e8998472e0ba)
+
+Add last line to file to tell certbot to reload apache2 when the domain is renwed
+
+### Browser Compatibility testing
+
+Previous testing done in chrome
+
+Links pasted and then https replaced with http
+
+Edge: 
+![image](https://github.com/user-attachments/assets/9b970b96-4ffe-49c7-9f8d-ffb27650b8cf)
+
+Firefox:
+![image](https://github.com/user-attachments/assets/7064a08f-2682-47ac-b398-3b94b3baeafe)
