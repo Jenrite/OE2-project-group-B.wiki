@@ -15,3 +15,15 @@ I have a script managed by puppet called backup_db_full.sh, this is run every Su
 1. Convert full backups to mariabackup (time consuming, requires removing existing infrastructure)
 
 2. Create daily backups with mysqlbackup (easy, infrastructure exists, will effectively to a full backup daily, requires lots of storage)
+
+Opted for option 2 as ticket does not require incremental backups. I have two scripts which effectively do the same thing, one is weekly backups with a 3 week retention, and one is daily backups with a 7 day retention. Cron jobs run these appropriately. 
+
+### Restoration of DB
+
+Copy correct dump file to db machine
+
+![image](https://github.com/user-attachments/assets/ccc9f3d4-a8ad-44de-bd97-ef74c284bb24)
+
+restore with `sudo mysql -u root < ~/backupFileName.sql`
+
+Note that this restores all databases, cannot specify databases. 
