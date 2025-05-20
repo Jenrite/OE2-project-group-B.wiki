@@ -6,3 +6,12 @@ Adjust backup_db.sh script to maintain full daily backup retention
 
 ![image](https://github.com/user-attachments/assets/763e3ea3-7b3c-49b5-a10d-bdbfb6ef0b08)
 
+### Current state
+
+I have a script managed by puppet called backup_db_full.sh, this is run every Sunday at 0200. The uses mysqldump to do a full backup every week. I need to add daily backups next. mysqldump does not support incremental backups. I cannot use mariabackup to do incremental backups as it is incompatible with the full backups created by mysqlbackup. 
+
+#### Options
+
+1. Convert full backups to mariabackup (time consuming, requires removing existing infrastructure)
+
+2. Create daily backups with mysqlbackup (easy, infrastructure exists, will effectively to a full backup daily, requires lots of storage)
