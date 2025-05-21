@@ -1,0 +1,1 @@
+### add occ command to path for script accessibility
