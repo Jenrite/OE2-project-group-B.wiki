@@ -24,6 +24,12 @@ Copy correct dump file to db machine
 
 ![image](https://github.com/user-attachments/assets/ccc9f3d4-a8ad-44de-bd97-ef74c284bb24)
 
+Stop Apache2 service as its connected to db `sudo systemctl stop apache2` on apps machine
+
 restore with `sudo mysql -u root < ~/backupFileName.sql`
 
 Note that this restores all databases, cannot specify databases. 
+
+![image](https://github.com/user-attachments/assets/a0c3b845-96ce-48e7-ac32-c0d45b69e335)
+
+Restore Completed 
