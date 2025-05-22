@@ -13,3 +13,7 @@ To fix this I first did a `sudo puppet agent --test` to ensure that all files we
 ![image](https://github.com/user-attachments/assets/ac288ae1-8e0e-4c3f-9f89-e7bcd0ff921b)
 
 The system is now running as intended. 
+
+To check that the mgmt-b server can run the proper check commands:
+
+![image](https://github.com/user-attachments/assets/ef21c05e-b465-4d7f-8621-3a44c86c1edb)
