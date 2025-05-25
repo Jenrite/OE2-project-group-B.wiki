@@ -130,4 +130,14 @@ However when I try to log in to owncloud as admin i get this issue:
 
 ![image](https://github.com/user-attachments/assets/3d4e018e-83c4-40be-a346-ed67554fcfc3)
 
+Configured wrong owner and permissions when fixing attack. Fix:
 
+```
+sudo chown -R www-data:www-data /var/www/owncloud/
+sudo find /var/www/owncloud/ -type d -exec chmod 755 {} \;
+sudo find /var/www/owncloud/ -type f -exec chmod 640 {} \;
+```
+
+Can now log in as admin.
+
+![image](https://github.com/user-attachments/assets/51c6cfb7-3cb0-4b65-b5bf-4f9b85b4a1ff)
