@@ -7,7 +7,7 @@ echo "alias occ='sudo -u www-data php /var/www/owncloud/occ'" >> ~/.zshrc
 source ~/.zshrc
 ```
 
-Now a command like `occ user:list` works. This is important for the scripts readability in the puppet module I am making.
+Now a command like `occ user:list` works. This is important for my personal session testing, it is not required for the scripts to work as they use the full path from variables
 
 ### Module structure creation
 
@@ -72,11 +72,6 @@ user_list.csv.erb
 <% (1..20).each do |i| -%>
 ocuser<%= '%02d' % i %>,<%= "A#{rand(100..999)}b@#{rand(100..999)}Z" %>
 <% end -%>
-
-# nonrandom passwords
-# <% (1..20).each do |i| -%>
-# ocuser<%= "%02d" % i %>,P@ssw0rd!<%= "%02d" % i %>
-# <% end -%>
 ```
 
 create_oc_users.sh
@@ -92,16 +87,45 @@ if [[ ! -f "$CSV_FILE" ]]; then
   exit 1
 fi
 
+echo "🔧 Enabling password_policy app (if not already enabled)..."
+sudo -u "$WEB_USER" php "$OCC_PATH" app:enable password_policy
+
+echo "🛠️  Setting global password expiration to 90 days..."
+sudo -u "$WEB_USER" php "$OCC_PATH" config:app:set password_policy password_lifetime --value=90
+
+echo "👤 Creating OwnCloud users from CSV..."
 while IFS=, read -r username password; do
-  echo "Creating OwnCloud user: $username"
+  echo "➡️  Creating user: $username"
 
   sudo -u "$WEB_USER" OC_PASS="$password" php "$OCC_PATH" user:add \
     --password-from-env \
     --display-name="$username" "$username"
 
-  sudo -u "$WEB_USER" php "$OCC_PATH" user:force-password-reset "$username"
+  echo "⏳ Expiring password for $username (forces reset on first login)..."
+  sudo -u "$WEB_USER" php "$OCC_PATH" user:expire-password "$username" 0
 
 done < "$CSV_FILE"
+
+echo "✅ All users created and password reset enforced."
 ```
 
-Theoretically this will create the users with random passwords and generate users_list.csv which contains all user info. Next step is to test
+Set Force Password reset to yes as it wasn't applying through my scripts? Known issue https://github.com/owncloud/password_policy/issues/66
+
+![image](https://github.com/user-attachments/assets/10cefb9e-0ca7-46a1-8878-2481e1a005d4)
+
+### Testing
+
+![image](https://github.com/user-attachments/assets/8dc92e63-f565-4dee-a909-2717d438dc38)
+
+After logging in as ocuser20 we get this page:
+
+![image](https://github.com/user-attachments/assets/952c098d-f458-410a-8334-17d3f3bdd88b)
+
+Then after changing we get the expected dashboard:
+
+![image](https://github.com/user-attachments/assets/d0abd9b6-189f-4961-822c-4aedc423965d)
+
+Password lifetime set to 90 days as per script:
+
+![image](https://github.com/user-attachments/assets/168cc8d2-23cd-4e3d-8192-3d31194728fa)
+
