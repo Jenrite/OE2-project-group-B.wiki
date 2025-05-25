@@ -125,3 +125,9 @@ Now to fix MySQL DB as it is still not running. The sim_mariadb_attack.sh script
 ![image](https://github.com/user-attachments/assets/4dc9c8b2-eb37-46a1-aef3-7de70031857d)
 
 ![image](https://github.com/user-attachments/assets/eabbdf93-edc4-47b5-ae8f-8ea948c74684)
+
+However when I try to log in to owncloud as admin i get this issue:
+
+![image](https://github.com/user-attachments/assets/3d4e018e-83c4-40be-a346-ed67554fcfc3)
+
+
