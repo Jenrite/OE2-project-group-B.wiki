@@ -141,3 +141,25 @@ sudo find /var/www/owncloud/ -type f -exec chmod 640 {} \;
 Can now log in as admin.
 
 ![image](https://github.com/user-attachments/assets/51c6cfb7-3cb0-4b65-b5bf-4f9b85b4a1ff)
+
+## Tidy Up
+
+### Time
+
+Started at approx 8:15. Finish at approx 10:30. Time taken until all bug fixes and permissions issues resolved: 2.25hr. Response time is acceptable. Note that the security breaches were cleaned up promptly, rest of working time is documentation and minor, non-crucial fixes.
+
+### Lessons Learned
+
+Nagios monitoring and Slack notifications work as expected, however do not provide a comprehensive explanation of error specifics. Need to develop monitoring to cover deeper issues.
+
+Monitor Long-Running Processes: Attack scripts in background. Implement process auditing and alerts for unusual or long-running processes.
+
+Deleted Files Can Still Run: Scripts were deleted but remained active.
+
+Permission Abuse is Disruptive: The attack used chmod 000 to break services.
+
+Suspicious scripts were placed in /usr/local/bin/tmp/ unnoticed. 
+
+### Correspondence with Affected Parties
+
+All correspondence done via ticket handling. 
