@@ -145,3 +145,9 @@ nagios_service { "ssh_failed_login_attempts":
         contacts => "slackgroup",
 }
 ```
+
+Confirm command works with `sudo -u nagios /lib/nagios/plugins/check_log -F /var/log/auth.log -O /var/lib/nagios/auth.log.offset -q 'Failed password for'`
+
+Attempt to login to mgmt-b with wrong password then run again, we should see some new entries.
+
+
