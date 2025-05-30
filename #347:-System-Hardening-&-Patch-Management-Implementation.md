@@ -64,3 +64,10 @@ from db-b, ssh into mgmt-b to prove it works. Then retry 4 times so get added to
 fail2ban service running after catalog applied from puppet:
 
 ![image](https://github.com/user-attachments/assets/da8b7c2d-235c-4a40-b0a1-1336dbaf901f)
+
+## SSH Hardening
+
+Copy sshd_config file not module files directory and edit these lines:
+
+![image](https://github.com/user-attachments/assets/845c9b5c-eb0a-4cd4-b14a-59bab11846bb)
+
