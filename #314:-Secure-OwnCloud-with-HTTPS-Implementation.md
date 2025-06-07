@@ -19,9 +19,10 @@ sudo systemctl restart apache2
 
 `sudo certbot --apache -d group-b.op-bit.nz`
 
-Here I got This site can’t provide a secure connection
-group-b.op-bit.nz sent an invalid response.
+Here I got:
 
+This site can’t provide a secure connection
+group-b.op-bit.nz sent an invalid response.
 Try running Windows Network Diagnostics.
 ERR_SSL_PROTOCOL_ERROR
 
