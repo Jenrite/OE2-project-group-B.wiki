@@ -56,3 +56,14 @@ else
   exit 0
 fi
 ````
+![image](https://github.com/user-attachments/assets/89f5c5af-fb75-478f-8a5d-43e9c64b627d)
+
+Once the script was written I needed to give it the correct permissions to run properly
+
+![image](https://github.com/user-attachments/assets/16ae087a-ff8d-4b63-9300-e13a03e33a65)
+
+Once the script was sorted I made it a service
+
+![image](https://github.com/user-attachments/assets/46d44d1d-685c-4c68-a220-b08fdc6e171b)
+
+(the service running)
