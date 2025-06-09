@@ -6,7 +6,7 @@ apps-b/Root File System is CRITICAL: DISK CRITICAL - free space: /var/tmp 0 MB (
 
 ### Impact 
 
-Seems to be no free space on apps-b machine. Upon navigating to owncloud service I see that it is not possible. Even though apache2 service is up.
+Seems to be no free space on apps-b machine. Upon navigating to owncloud service I see that it is not possible to connect. Even though apache2 service is up.
 
 ![image](https://github.com/user-attachments/assets/65d6bac2-076a-4c94-ad16-697e36da4836)
 
