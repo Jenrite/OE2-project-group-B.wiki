@@ -87,26 +87,26 @@ if [[ ! -f "$CSV_FILE" ]]; then
   exit 1
 fi
 
-echo "🔧 Enabling password_policy app (if not already enabled)..."
+echo "Enabling password_policy app (if not already enabled)..."
 sudo -u "$WEB_USER" php "$OCC_PATH" app:enable password_policy
 
-echo "🛠️  Setting global password expiration to 90 days..."
+echo "Setting global password expiration to 90 days..."
 sudo -u "$WEB_USER" php "$OCC_PATH" config:app:set password_policy password_lifetime --value=90
 
-echo "👤 Creating OwnCloud users from CSV..."
+echo "Creating OwnCloud users from CSV..."
 while IFS=, read -r username password; do
-  echo "➡️  Creating user: $username"
+  echo "Creating user: $username"
 
   sudo -u "$WEB_USER" OC_PASS="$password" php "$OCC_PATH" user:add \
     --password-from-env \
     --display-name="$username" "$username"
 
-  echo "⏳ Expiring password for $username (forces reset on first login)..."
+  echo "Expiring password for $username (forces reset on first login)..."
   sudo -u "$WEB_USER" php "$OCC_PATH" user:expire-password "$username" 0
 
 done < "$CSV_FILE"
 
-echo "✅ All users created and password reset enforced."
+echo "All users created and password reset enforced."
 ```
 
 Set Force Password reset to yes as it wasn't applying through my scripts? Known issue https://github.com/owncloud/password_policy/issues/66
